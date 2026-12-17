@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18">
+<title>MAURXH APK AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#121c2e;--line:#293953;--txt:#edf3ff;--muted:#9aa9c0;--blue:#6292ff;--cyan:#40d8d0;--green:#4ade80;--yellow:#f5c76b;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#203960 0,transparent 43%),var(--bg);color:var(--txt);font:15px system-ui,sans-serif}
+header{position:sticky;top:0;z-index:4;background:#090d18ed;border-bottom:1px solid var(--line);padding:13px 17px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.status{font-size:11px;color:var(--yellow);border:1px solid #66552c;padding:6px 9px;border-radius:20px}
+main{max-width:850px;margin:auto;padding:23px 14px 50px}.hero h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:8px 0}.hero p,.sub,.muted{color:var(--muted);line-height:1.5}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:2px}
+.panel{background:linear-gradient(155deg,#152137,#101827);border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0}.panel h2{font-size:16px;margin:0 0 5px}.sub{font-size:12px;margin:0 0 14px}
+input,textarea{width:100%;background:#0b1423;border:1px solid #34445f;border-radius:11px;padding:12px;color:var(--txt);font:inherit;outline:none}textarea{min-height:86px;resize:vertical}input:focus,textarea:focus{border-color:var(--blue)}
+button,.filebtn{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(110deg,var(--blue),#4eafff);color:#07111e;font-weight:850;cursor:pointer;font-size:13px}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#202e45;color:var(--txt);border:1px solid #3b4d69}.danger{background:#3c1d2a;color:#ffdce3;border:1px solid #74364b}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.drop{border:1.5px dashed #3e577f;border-radius:14px;padding:22px;text-align:center;background:#0b1423}.drop strong{display:block;margin:6px}.drop p{font-size:12px;color:var(--muted)}.file{display:none;margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.file.show{display:block}
+.notice{font-size:12px;line-height:1.5;padding:11px;border-left:3px solid var(--yellow);background:#2a2416;border-radius:8px;color:#f4dfae;margin-top:12px}
+.chat{display:flex;flex-direction:column;gap:9px;max-height:240px;overflow:auto;margin:12px 0}.bubble{padding:10px 12px;border-radius:12px;max-width:92%;font-size:13px;white-space:pre-wrap;line-height:1.5}.bot{background:#1a2940;border:1px solid #2d4263;align-self:flex-start}.user{background:#244d8a;align-self:flex-end}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08111f;border:1px solid var(--line);border-radius:10px;padding:12px;font:11px ui-monospace,monospace;max-height:330px;overflow:auto}.hidden{display:none!important}.tag{font-size:11px;color:var(--cyan)}.step{display:flex;gap:9px;align-items:center;margin:10px 0;font-size:13px}.step b{color:var(--cyan)}footer{text-align:center;color:#71809a;font-size:11px;padding:0 15px 25px}
+@media(max-width:520px){.panel{padding:14px}.row>*{min-width:100%}.row button{width:100%}}
+</style></head>
+<body>
+<header><div class="brand">🧩 MAURXH APK AI<small>APK MODIFIER · SERVER MODE</small></div><div class="status" id="state">● NÃO CONECTADO</div></header>
+<main>
+<section class="hero"><div class="eyebrow">EDIÇÃO COM ESCOPO CONTROLADO</div><h1>Modifique seu APK.<br><span style="color:var(--cyan)">Sem mudanças extras.</span></h1><p>Envie um APK para o servidor, descreva exatamente a alteração e confira a proposta antes de aplicá-la.</p></section>
+<section class="panel">
+<h2>0. Conexão segura</h2><p class="sub">Informe o endereço do servidor e a senha configurada pelo administrador.</p>
+<label class="muted">Endereço do servidor</label><input id="server" value="" placeholder="https://seu-servidor.exemplo">
+<div style="height:9px"></div><label class="muted">Senha do aplicativo</label><input id="password" type="password" placeholder="Senha APP_PASSWORD do servidor">
+<div class="row" style="margin-top:10px"><button id="connect">Conectar</button><button class="secondary" id="save">Salvar neste aparelho</button></div>
+</section>
+<section class="panel">
+<h2>1. Selecionar APK</h2><p class="sub">Envie um APK que você criou ou tem autorização para modificar. O arquivo será transferido ao servidor.</p>
+<div class="drop"><div style="font-size:32px">📦</div><strong>Escolha o arquivo APK</strong><p>Somente .apk padrão nesta versão (não aceita XAPK/APKS).</p><label class="filebtn" for="apk">Selecionar APK</label><input class="hidden" id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></div>
+<div class="file" id="fileInfo"></div><div class="row" style="margin-top:12px"><button id="upload" disabled>Enviar e analisar</button></div>
+<div class="notice">Privacidade: o APK será enviado ao servidor configurado. Use somente um servidor confiável. O protótipo não executa o APK, mas analisa e descompila seus arquivos.</div>
+</section>
+<section class="panel">
+<h2>2. Estado da análise</h2><p class="sub">O servidor tenta decodificar recursos e código Dalvik com Apktool. Nem todo APK pode ser reconstruído.</p>
+<div id="jobState" class="muted">Nenhum APK enviado.</div>
+</section>
+<section class="panel">
+<h2>3. Pedido para a IA</h2><p class="sub">Seja específico. Exemplo: “Altere somente o texto do botão Iniciar para Jogar. Não mude cores, tamanhos ou outras telas.”</p>
+<textarea id="request" maxlength="1500" placeholder="Descreva somente a alteração desejada..."></textarea>
+<div class="row" style="margin-top:10px"><button id="propose" disabled>Gerar proposta de alteração</button></div>
+<div id="proposal" class="hidden"><div class="tag" style="margin:13px 0 6px">PROPOSTA — REVISE ANTES DE APLICAR</div><div id="proposalText" class="muted"></div><pre id="diff"></pre><div class="row"><button id="apply">Aprovar e aplicar</button><button class="secondary" id="reject">Descartar</button></div></div>
+<div class="notice">Regra de escopo: a IA só pode propor substituições exatas em arquivos selecionados. Se não encontrar um alvo claro, deve pedir esclarecimento. Nenhuma alteração é aplicada sem sua aprovação. Isso reduz mudanças extras, mas não garante equivalência perfeita nem impede toda mudança indireta de comportamento.</div>
+</section>
+<section class="panel">
+<h2>4. Reconstruir e baixar</h2><p class="sub">Depois de aplicar a proposta, o servidor tenta compilar, alinhar e assinar o APK modificado.</p>
+<div class="row"><button id="build" disabled>Reconstruir APK</button><button id="download" class="secondary" disabled>Baixar APK final</button></div>
+<div id="buildState" class="muted" style="margin-top:12px">Nenhum APK reconstruído.</div>
+</section>
+</main><footer>MAURXH APK AI · Protótipo de servidor · Use apenas com autorização</footer>
+<script>
+const $=id=>document.getElementById(id);let jobId=null,proposalId=null,ready=false;
+function auth(){return {'x-app-password':$('password').value}}
+function base(){return $('server').value.trim().replace(/\/+$/,'')}
+function setState(t,ok=false){$('state').textContent=(ok?'● ':'● ')+t;$('state').style.color=ok?'#4ade80':'#f5c76b'}
+async function api(path,opts={}){if(!base())throw Error('Informe o endereço do servidor.');let r=await fetch(base()+path,{...opts,headers:{...auth(),...(opts.headers||{})}});let data=await r.json().catch(()=>({error:'Resposta inválida do servidor'}));if(!r.ok)throw Error(data.error||'Erro HTTP '+r.status);return data}
+$('save').onclick=()=>{localStorage.setItem('mx_server',$('server').value);localStorage.setItem('mx_pass',$('password').value);alert('Configurações salvas neste aparelho. Não use em celular compartilhado.')};
+$('server').value=localStorage.getItem('mx_server')||'';$('password').value=localStorage.getItem('mx_pass')||'';
+$('connect').onclick=async()=>{try{let d=await api('/api/health');setState('CONECTADO',true);alert('Servidor conectado. '+(d.tools?.apktool?'Apktool disponível.':'Apktool não detectado.'));}catch(e){setState('FALHA NA CONEXÃO');alert(e.message)}};
+$('apk').onchange=()=>{let f=$('apk').files[0];$('fileInfo').textContent=f?f.name+' · '+(f.size/1048576).toFixed(2)+' MB':'';$('fileInfo').classList.toggle('show',!!f);$('upload').disabled=!f};
+$('upload').onclick=async()=>{let f=$('apk').files[0];if(!f)return;try{$('upload').disabled=true;$('jobState').textContent='Enviando APK e iniciando análise…';let fd=new FormData();fd.append('apk',f);let d=await api('/api/jobs',{method:'POST',body:fd});jobId=d.jobId;$('jobState').textContent='Job '+jobId+': '+d.status+' — '+(d.message||'');$('propose').disabled=false;$('build').disabled=true;$('download').disabled=true;}catch(e){alert(e.message);$('jobState').textContent='Falha: '+e.message}finally{$('upload').disabled=false}};
+$('propose').onclick=async()=>{let request=$('request').value.trim();if(!request)return alert('Escreva o que deseja mudar.');try{$('propose').disabled=true;$('proposalText').textContent='A IA está examinando os arquivos relevantes…';$('proposal').classList.remove('hidden');let d=await api(`/api/jobs/${jobId}/proposals`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request})});proposalId=d.proposalId;$('proposalText').textContent=d.summary||'Proposta pronta.';$('diff').textContent=d.diff||'Sem alterações propostas.';$('apply').disabled=!d.canApply;}catch(e){alert(e.message);$('proposalText').textContent='Não foi possível gerar proposta: '+e.message}finally{$('propose').disabled=false}};
+$('apply').onclick=async()=>{if(!proposalId)return;try{$('apply').disabled=true;let d=await api(`/api/jobs/${jobId}/proposals/${proposalId}/apply`,{method:'POST'});$('proposalText').textContent=d.message||'Alteração aplicada.';$('build').disabled=false;alert('Alteração aplicada no projeto descompilado. Agora reconstrua o APK.')}catch(e){alert(e.message);$('apply').disabled=false}};
+$('reject').onclick=()=>{proposalId=null;$('proposal').classList.add('hidden')};
+$('build').onclick=async()=>{try{$('build').disabled=true;$('buildState').textContent='Compilando e assinando…';let d=await api(`/api/jobs/${jobId}/build`,{method:'POST'});$('buildState').textContent=d.message||'Build concluído.';$('download').disabled=!d.downloadUrl;$('download').onclick=()=>window.open(base()+d.downloadUrl,'_blank');}catch(e){$('buildState').textContent='Falha: '+e.message;alert(e.message)}finally{$('build').disabled=false}};
+</script></body></html>
